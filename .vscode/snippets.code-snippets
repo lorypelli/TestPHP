@@ -3,6 +3,6 @@
         "scope": "html",
         "prefix": "<!=",
         "body": "<?= htmlspecialchars($1) ?>",
-        "description": "Escape HTML characters",
-    },
+        "description": "Escape HTML characters"
+    }
 }

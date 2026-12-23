@@ -1,8 +1,13 @@
 <?php
+
 $email = $_SESSION['email'] ?? '';
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $_SESSION['error'] = 'invalid_email';
     redirect('/new/password', 307);
+    exit(1);
+}
+if (($_SESSION['verified'] ?? []) != ['reset', $email]) {
+    redirect('/reset');
     exit(1);
 }
 $password = $_POST['password'] ?? '';

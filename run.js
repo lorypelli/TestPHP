@@ -1,5 +1,5 @@
-import { inContainer } from 'in-container/async';
 import { spawn } from 'node:child_process';
+import { inContainer } from 'in-container/async';
 
 if (!(await inContainer())) {
     console.log(

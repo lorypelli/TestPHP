@@ -1,4 +1,5 @@
 <?php
+
 require_once sprintf('%s/src/classes/BaseConnection.php', $root);
 require_once sprintf('%s/src/classes/Constants.php', $root);
 final class UserTable extends BaseConnection
@@ -6,9 +7,8 @@ final class UserTable extends BaseConnection
     public function __construct()
     {
         parent::__construct();
-        $this->conn->exec(
-            sprintf(
-                'CREATE TABLE IF NOT EXISTS users (
+        $this->conn->exec(sprintf(
+            'CREATE TABLE IF NOT EXISTS users (
                     id UUID PRIMARY KEY DEFAULT uuidv7(),
                     email VARCHAR(%d) UNIQUE NOT NULL,
                     password CHAR(%d) NOT NULL,
@@ -16,55 +16,51 @@ final class UserTable extends BaseConnection
                     avatar TEXT DEFAULT NULL,
                     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
                     verified_at TIMESTAMPTZ DEFAULT NULL,
-                    verification_code CHAR(%d) DEFAULT NULL
+                    verification_token CHAR(%d) DEFAULT NULL
                 )',
-                Constants::MAX_EMAIL_LENGTH,
-                Constants::MAX_PASSWORD_LENGTH,
-                Constants::MAX_NAME_LENGTH,
-                Constants::MAX_CODE_LENGTH,
-            ),
-        );
+            Constants::MAX_EMAIL_LENGTH,
+            Constants::MAX_PASSWORD_LENGTH,
+            Constants::MAX_NAME_LENGTH,
+            Constants::MAX_TOKEN_LENGTH,
+        ));
     }
+
     public function new(string $email, string $password, string $username): void
     {
-        $res = $this->conn->prepare(
-            'INSERT INTO users (email, password, username) VALUES (?, ?, ?)',
-        );
+        $res = $this->conn->prepare('INSERT INTO users (email, password, username) VALUES (?, ?, ?)');
         $res->bindParam(1, $email);
         $res->bindParam(2, $password);
         $res->bindParam(3, $username);
         $res->execute();
     }
+
     public function check(string $email, string $password): bool
     {
-        $res = $this->conn->prepare(
-            'SELECT password FROM users WHERE email = ?',
-        );
+        $res = $this->conn->prepare('SELECT password FROM users WHERE email = ?');
         $res->bindParam(1, $email);
         $res->execute();
         $row = $res->fetch();
         return $row && password_verify($password, $row->password);
     }
+
     public function check_hash(string $email, string $hash): bool
     {
-        $res = $this->conn->prepare(
-            'SELECT password FROM users WHERE email = ?',
-        );
+        $res = $this->conn->prepare('SELECT password FROM users WHERE email = ?');
         $res->bindParam(1, $email);
         $res->execute();
         $row = $res->fetch();
         return $row && hash_equals($row->password, $hash);
     }
+
     public function check_email(string $email): bool
     {
-        $res = $this->conn->prepare(
-            'SELECT EXISTS(SELECT 1 FROM users WHERE email = ?)',
-        );
+        $res = $this->conn->prepare('SELECT EXISTS(SELECT 1 FROM users WHERE email = ?)');
         $res->bindParam(1, $email);
         $res->execute();
         $exists = $res->fetchColumn();
         return $exists;
     }
+
     public function get_id(string $email): string
     {
         $res = $this->conn->prepare('SELECT id FROM users WHERE email = ?');
@@ -73,16 +69,16 @@ final class UserTable extends BaseConnection
         $row = $res->fetch();
         return $row ? $row->id : '';
     }
+
     public function get_username(string $email): string
     {
-        $res = $this->conn->prepare(
-            'SELECT username FROM users WHERE email = ?',
-        );
+        $res = $this->conn->prepare('SELECT username FROM users WHERE email = ?');
         $res->bindParam(1, $email);
         $res->execute();
         $row = $res->fetch();
         return $row ? $row->username : '';
     }
+
     public function get_avatar(string $email): ?string
     {
         $res = $this->conn->prepare('SELECT avatar FROM users WHERE email = ?');
@@ -91,21 +87,19 @@ final class UserTable extends BaseConnection
         $row = $res->fetch();
         return $row?->avatar;
     }
-    public function get_verification_code(string $email): ?string
+
+    public function get_verification_token(string $email): ?string
     {
-        $res = $this->conn->prepare(
-            'SELECT verification_code FROM users WHERE email = ?',
-        );
+        $res = $this->conn->prepare('SELECT verification_token FROM users WHERE email = ?');
         $res->bindParam(1, $email);
         $res->execute();
         $row = $res->fetch();
-        return $row?->verification_code;
+        return $row?->verification_token;
     }
+
     public function get_created_at(string $email): ?DateTimeImmutable
     {
-        $res = $this->conn->prepare(
-            'SELECT created_at FROM users WHERE email = ?',
-        );
+        $res = $this->conn->prepare('SELECT created_at FROM users WHERE email = ?');
         $res->bindParam(1, $email);
         $res->execute();
         $row = $res->fetch() ?: null;
@@ -114,11 +108,10 @@ final class UserTable extends BaseConnection
         }
         return null;
     }
+
     public function get_verified_at(string $email): ?DateTimeImmutable
     {
-        $res = $this->conn->prepare(
-            'SELECT verified_at FROM users WHERE email = ?',
-        );
+        $res = $this->conn->prepare('SELECT verified_at FROM users WHERE email = ?');
         $res->bindParam(1, $email);
         $res->execute();
         $row = $res->fetch() ?: null;
@@ -127,64 +120,59 @@ final class UserTable extends BaseConnection
         }
         return null;
     }
+
     public function set_username(string $email, string $username): void
     {
-        $res = $this->conn->prepare(
-            'UPDATE users SET username = ? WHERE email = ?',
-        );
+        $res = $this->conn->prepare('UPDATE users SET username = ? WHERE email = ?');
         $res->bindParam(1, $username);
         $res->bindParam(2, $email);
         $res->execute();
     }
+
     public function set_avatar(string $email, ?string $avatar): void
     {
-        $res = $this->conn->prepare(
-            'UPDATE users SET avatar = ? WHERE email = ?',
-        );
+        $res = $this->conn->prepare('UPDATE users SET avatar = ? WHERE email = ?');
         $res->bindParam(1, $avatar);
         $res->bindParam(2, $email);
         $res->execute();
     }
+
     public function set_password(string $email, string $password): void
     {
-        $res = $this->conn->prepare(
-            'UPDATE users SET password = ? WHERE email = ?',
-        );
+        $res = $this->conn->prepare('UPDATE users SET password = ? WHERE email = ?');
         $res->bindParam(1, $password);
         $res->bindParam(2, $email);
         $res->execute();
     }
-    public function set_verification_code(string $email, ?string $code): void
+
+    public function set_verification_token(string $email, ?string $token): void
     {
-        $res = $this->conn->prepare(
-            'UPDATE users SET verification_code = ? WHERE email = ?',
-        );
-        $res->bindParam(1, $code);
+        $res = $this->conn->prepare('UPDATE users SET verification_token = ? WHERE email = ?');
+        $res->bindParam(1, $token);
         $res->bindParam(2, $email);
         $res->execute();
     }
+
     public function set_email(string $old_email, string $email): void
     {
-        $res = $this->conn->prepare(
-            'UPDATE users SET email = ? WHERE email = ?',
-        );
+        $res = $this->conn->prepare('UPDATE users SET email = ? WHERE email = ?');
         $res->bindParam(1, $email);
         $res->bindParam(2, $old_email);
         $res->execute();
     }
+
     public function verify(string $email): void
     {
         $this->set_verified_at($email, 'NOW()');
-        $this->set_verification_code($email, null);
+        $this->set_verification_token($email, null);
     }
+
     public function delete(string $email): void
     {
         try {
             $this->conn->beginTransaction();
             $id = $this->get_id($email);
-            $res = $this->conn->prepare(
-                'DELETE FROM sessions WHERE user_id = ?',
-            );
+            $res = $this->conn->prepare('DELETE FROM sessions WHERE user_id = ?');
             $res->bindParam(1, $id);
             $res->execute();
             $res = $this->conn->prepare('DELETE FROM todos WHERE user_id = ?');
@@ -199,11 +187,10 @@ final class UserTable extends BaseConnection
             throw new Exception('delete_failed');
         }
     }
+
     private function set_verified_at(string $email, string $verified_at): void
     {
-        $res = $this->conn->prepare(
-            'UPDATE users SET verified_at = ? WHERE email = ?',
-        );
+        $res = $this->conn->prepare('UPDATE users SET verified_at = ? WHERE email = ?');
         $res->bindParam(1, $verified_at);
         $res->bindParam(2, $email);
         $res->execute();

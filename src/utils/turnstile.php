@@ -1,4 +1,5 @@
 <?php
+
 function turnstile(string $action): void
 {
     $c = new GuzzleHttp\Client();
@@ -8,15 +9,12 @@ function turnstile(string $action): void
         if (!$key || !$cf_res) {
             throw new Exception('cf_error');
         }
-        $res = $c->post(
-            'https://challenges.cloudflare.com/turnstile/v0/siteverify',
-            [
-                'form_params' => [
-                    'secret' => $key,
-                    'response' => $cf_res,
-                ],
+        $res = $c->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+            'form_params' => [
+                'secret' => $key,
+                'response' => $cf_res,
             ],
-        );
+        ]);
         $body = json_decode($res->getBody()->getContents());
         if ($body && !$body->success) {
             throw new Exception('cf_error');

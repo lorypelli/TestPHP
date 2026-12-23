@@ -1,8 +1,8 @@
 <?php
+
 enum AppError: string
 {
-    case ALREADY_EXISTS = 'This email already exists in the database';
-    case NOT_FOUND = 'User not found';
+    case INVALID_CREDENTIALS = 'Email or password not correct';
     case INVALID_EMAIL = 'The email is not valid';
     case INCORRECT_PASSWORD = 'The password is not correct';
     case EMAILS_NOT_MATCH = 'Emails do not match';
@@ -20,9 +20,6 @@ enum AppError: string
 }
 
 return array_combine(
-    array_map(
-        fn(AppError $c): string => strtolower($c->name),
-        AppError::cases(),
-    ),
+    array_map(fn(AppError $c): string => strtolower($c->name), AppError::cases()),
     array_map(fn(AppError $c): string => $c->value, AppError::cases()),
 );

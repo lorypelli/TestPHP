@@ -14,5 +14,8 @@
         },
         "optimize-autoloader": true,
         "sort-packages": true
+    },
+    "require-dev": {
+        "carthage-software/mago": "^1.68"
     }
 }

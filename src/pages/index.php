@@ -1,4 +1,5 @@
 <?php
+
 require_once sprintf('%s/src/utils/when.php', $root);
 $messages = require_once sprintf('%s/src/enums/AppError.php', $root);
 $error = $_SESSION['error'] ?? '';
@@ -15,6 +16,7 @@ $user_id = $users->get_id($email);
         <?php endif; ?>
         <?php foreach ($todos->get_all($user_id) as $t): ?>
             <?php
+
             $name = htmlspecialchars($t->get_name());
             $id = htmlspecialchars($todos->get_id($user_id, $name));
             ?>
@@ -68,4 +70,4 @@ $user_id = $users->get_id($email);
     <?php if ($is_valid_todo): ?>
         <script>document.addEventListener('DOMContentLoaded', () => openDialog('<?= $todo_id ?>'));</script>
     <?php endif; ?>
-<?php endif; ?>
+<?php endif;

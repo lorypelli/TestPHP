@@ -1,4 +1,5 @@
 <?php
+
 $root = $_SERVER['DOCUMENT_ROOT'];
 require_once sprintf('%s/vendor/autoload.php', $root);
 require_once sprintf('%s/src/classes/AdminView.php', $root);
@@ -29,15 +30,15 @@ ob_start(buffer(...));
                 <?php $t = $a->get_todo(); ?>
                 <tr class="text-center">
                     <td>
-                        <img src="/admin/avatar?email=<?= $a->get_email() ?>" loading="lazy" decoding="async"
+                        <img src="/admin/avatar?email=<?= urlencode($a->get_email()) ?>" loading="lazy" decoding="async"
                             class="size-10 rounded-full" />
                     </td>
                     <td>
-                        <input autocomplete="off" readonly value="<?= $a->get_email() ?>"
+                        <input autocomplete="off" readonly value="<?= htmlspecialchars($a->get_email()) ?>"
                             class="w-[20vw] cursor-not-allowed text-center focus:outline-none" />
                     </td>
                     <td>
-                        <input autocomplete="off" readonly value="<?= $a->get_username() ?>"
+                        <input autocomplete="off" readonly value="<?= htmlspecialchars($a->get_username()) ?>"
                             class="w-[20vw] cursor-not-allowed text-center focus:outline-none" />
                     </td>
                     <td>
@@ -47,11 +48,11 @@ ob_start(buffer(...));
                         ) ?> class="size-7 cursor-not-allowed appearance-none rounded-md border-2 bg-red-600 after:flex after:justify-center after:text-white after:content-['✕'] checked:bg-blue-600 checked:after:content-['✓'] focus:outline-none" />
                     </td>
                     <td>
-                        <input autocomplete="off" readonly value="<?= $t->get_name() ?>"
+                        <input autocomplete="off" readonly value="<?= htmlspecialchars($t->get_name()) ?>"
                             class="w-[20vw] cursor-not-allowed text-center focus:outline-none" />
                     </td>
                     <td>
-                        <input autocomplete="off" readonly value="<?= $t->get_description() ?>"
+                        <input autocomplete="off" readonly value="<?= htmlspecialchars($t->get_description()) ?>"
                             class="w-[20vw] cursor-not-allowed text-center focus:outline-none" />
                     </td>
                     <td>
@@ -67,4 +68,4 @@ ob_start(buffer(...));
 </body>
 
 </html>
-<?php ob_end_flush(); ?>
+<?php ob_end_flush();

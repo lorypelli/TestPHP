@@ -1,4 +1,5 @@
 <?php
+
 $root = $_SERVER['DOCUMENT_ROOT'];
 function show_fallback_avatar(): void
 {

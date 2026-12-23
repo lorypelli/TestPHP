@@ -1,4 +1,5 @@
 <?php
+
 require_once sprintf('%s/src/enums/Type.php', $root);
 $actions = [
     'remove' => 'remove the todo',
@@ -17,9 +18,7 @@ $action = match ($type) {
     '/api/%s',
     $action,
 ) ?>">
-    <span class="text-xl font-bold">Are you sure you want to <?= $actions[
-        $action
-    ] ?>?</span>
+    <span class="text-xl font-bold">Are you sure you want to <?= $actions[$action] ?>?</span>
     <div class="flex gap-x-1">
         <button type="submit" class="cursor-pointer rounded-md border-2 p-1">Yes!</button>
         <a href="/">

@@ -1,32 +1,32 @@
 <?php
-$email = $_SESSION['email'] ?? '';
+
+require_once sprintf('%s/src/utils/hash_token.php', $root);
 $type = $_SESSION['type'] ?? 'register';
+$email = $type == 'change_confirm' ? $_SESSION['old_email'] ?? '' : $_SESSION['email'] ?? '';
 $is_email = filter_var($email, FILTER_VALIDATE_EMAIL);
 if (!$is_email) {
     $_SESSION['error'] = 'invalid_email';
     redirect('/verify', 307);
     exit(1);
-} elseif (!$users->check_email($email)) {
-    $_SESSION['error'] = 'not_found';
-    redirect('/verify', 307);
-    exit(1);
 }
 $code = $_POST['digit'] ?? [];
-$user_code = implode('', $code);
-$server_code = $_SESSION['code'] ?? '';
-if (!hash_equals($server_code, $user_code)) {
+$user_code_hash = hash_token(implode('', $code));
+$server_code_hash = $_SESSION['token'] ?? '';
+if (!hash_equals($server_code_hash, $user_code_hash)) {
     $_SESSION['error'] = 'wrong_code';
     redirect('/verify', 307);
     exit(1);
 }
+$_SESSION['verified'] = [$type, $_SESSION['email']];
 match ($type) {
     'register' => (function () use ($users, $email): void {
         $now = new DateTimeImmutable();
         $created_at = $users->get_created_at($email);
-        if ($now->getTimestamp() - $created_at->getTimestamp() < 15 * 60) {
+        if (($now->getTimestamp() - $created_at->getTimestamp()) < (15 * 60)) {
             $users->verify($email);
         } else {
             $_SESSION['error'] = 'expired';
+            unset($_SESSION['token']);
             $users->delete($email);
             redirect('/register');
             exit(1);

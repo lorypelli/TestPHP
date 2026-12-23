@@ -1,12 +1,12 @@
 <?php
+
 require_once sprintf('%s/src/classes/BaseConnection.php', $root);
 final class UUIDFunction extends BaseConnection
 {
     public function __construct()
     {
         parent::__construct();
-        $this->conn->exec(
-            'CREATE OR REPLACE FUNCTION uuidv7(TIMESTAMPTZ DEFAULT clock_timestamp()) RETURNS UUID
+        $this->conn->exec('CREATE OR REPLACE FUNCTION uuidv7(TIMESTAMPTZ DEFAULT clock_timestamp()) RETURNS UUID
             AS $$
                 SELECT encode(
                     set_bit(
@@ -16,7 +16,6 @@ final class UUIDFunction extends BaseConnection
                             FROM 1 FOR 6),
                         52, 1),
                     53, 1), \'hex\')::UUID
-            $$ LANGUAGE SQL VOLATILE PARALLEL SAFE',
-        );
+            $$ LANGUAGE SQL VOLATILE PARALLEL SAFE');
     }
 }

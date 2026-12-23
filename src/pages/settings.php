@@ -1,4 +1,5 @@
 <?php
+
 $messages = require_once sprintf('%s/src/enums/AppError.php', $root);
 $error = $_SESSION['error'] ?? '';
 ?>
@@ -8,9 +9,9 @@ $error = $_SESSION['error'] ?? '';
         <?php include_once sprintf('%s/src/components/Error.php', $root); ?>
     <?php endif; ?>
     <span>Username:</span>
-    <input name="username" autocomplete="off" maxlength="<?= Constants::MAX_NAME_LENGTH ?>" value="<?= htmlspecialchars(
-    $users->get_username($email),
-) ?>" class="rounded-md border-2 p-1" />
+    <input name="username" autocomplete="off" maxlength="<?= Constants::MAX_NAME_LENGTH ?>" value="<?= htmlspecialchars($users->get_username(
+        $email,
+    )) ?>" class="rounded-md border-2 p-1" />
     <span>Avatar:</span>
     <div class="flex gap-x-1">
         <input name="avatar" type="file" accept="image/*" class="cursor-pointer rounded-md border-2 p-1" />
