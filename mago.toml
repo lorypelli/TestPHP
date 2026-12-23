@@ -1,0 +1,4 @@
+php-version = "8.4.5"
+
+[source]
+paths = ["src", "svg"]
