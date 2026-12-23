@@ -11,11 +11,6 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     redirect('/register');
     exit(1);
 }
-if ($users->check_email($email)) {
-    $_SESSION['error'] = 'already_exists';
-    redirect('/register');
-    exit(1);
-}
 $password = $_POST['password'] ?? '';
 $repeat_password = $_POST['repeat_password'] ?? '';
 if ($password != $repeat_password) {
@@ -35,15 +30,20 @@ if (strlen($username) > Constants::MAX_NAME_LENGTH) {
     redirect('/register');
     exit(1);
 }
-$users->new($email, $hash, $username);
 $code = generate_code();
-$token = hash_token($code);
-$users->set_verification_token($email, $token);
 $_SESSION['email'] = $email;
-$_SESSION['token'] = $token;
 if (!$is_valid_email) {
     $_SESSION['code'] = $code;
 }
 $_SESSION['type'] = 'register';
+if ($users->check_email($email)) {
+    $_SESSION['token'] = hash_token(bin2hex(random_bytes(32)));
+    redirect('/verify', 307);
+    exit(0);
+}
+$users->new($email, $hash, $username);
+$token = hash_token($code);
+$users->set_verification_token($email, $token);
+$_SESSION['token'] = $token;
 send_email($email, $code, 'register');
 redirect('/verify', 307);

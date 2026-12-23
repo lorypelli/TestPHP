@@ -6,20 +6,20 @@ $error = $_SESSION['error'] ?? '';
 $type = $_SESSION['type'] ?? 'register';
 $email = $type == 'change_confirm' ? $_SESSION['old_email'] ?? '' : $_POST['email'] ?? $_SESSION['email'] ?? '';
 $is_email = filter_var($email, FILTER_VALIDATE_EMAIL);
-if (!$is_email || !$users->check_email($email)) {
+if (!$is_email) {
     redirect('/');
     exit(1);
-} elseif ($type == 'register' && $users->get_verified_at($email)) {
-    redirect('/login');
-    exit(0);
 }
 if (!$is_post) {
     $code = $_SESSION['code'] ?? '';
 } else {
     $id = $_POST['id'];
-    if (!hash_equals($users->get_id($email), $id)) {
+    if (!$users->check_email($email) || !hash_equals($users->get_id($email), $id)) {
         redirect('/');
         exit(1);
+    } elseif ($type == 'register' && $users->get_verified_at($email)) {
+        redirect('/login');
+        exit(0);
     }
     $code = $_POST['code'] ?? '';
     $_SESSION['email'] = $email;

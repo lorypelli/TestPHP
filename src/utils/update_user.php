@@ -12,11 +12,6 @@ function update_user(string $action): void
         redirect(sprintf('/%s', $action));
         exit(1);
     }
-    if (!$users->check_email($email)) {
-        $_SESSION['error'] = 'not_found';
-        redirect(sprintf('/%s', $action));
-        exit(1);
-    }
     $code = generate_code();
     $_SESSION['email'] = $email;
     $_SESSION['token'] = hash_token($code);
@@ -24,6 +19,8 @@ function update_user(string $action): void
         $_SESSION['code'] = $code;
     }
     $_SESSION['type'] = $action;
-    send_email($email, $code, $action);
+    if ($users->check_email($email)) {
+        send_email($email, $code, $action);
+    }
     redirect('/verify', 307);
 }

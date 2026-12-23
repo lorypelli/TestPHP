@@ -8,10 +8,6 @@ if (!$is_email) {
     $_SESSION['error'] = 'invalid_email';
     redirect('/verify', 307);
     exit(1);
-} elseif (!$users->check_email($email)) {
-    $_SESSION['error'] = 'not_found';
-    redirect('/verify', 307);
-    exit(1);
 }
 $code = $_POST['digit'] ?? [];
 $user_code_hash = hash_token(implode('', $code));
@@ -30,6 +26,7 @@ match ($type) {
             $users->verify($email);
         } else {
             $_SESSION['error'] = 'expired';
+            unset($_SESSION['token']);
             $users->delete($email);
             redirect('/register');
             exit(1);
