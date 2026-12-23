@@ -5,10 +5,7 @@
     <link rel="stylesheet" href="/globals.min.css" />
     <?php if (isset($title)): ?>
         <title>TestPHP <?= sprintf('- %s', $title) ?></title>
-        <meta name="og:title" content="TestPHP <?= sprintf(
-            '- %s',
-            $title,
-        ) ?>" />
+        <meta name="og:title" content="TestPHP <?= sprintf('- %s', $title) ?>" />
     <?php else: ?>
         <title>TestPHP</title>
         <meta name="og:title" content="TestPHP" />

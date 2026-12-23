@@ -1,4 +1,5 @@
 <?php
+
 require_once sprintf('%s//src/utils/generate_code.php', $root);
 require_once sprintf('%s/src/utils/turnstile.php', $root);
 turnstile('register');

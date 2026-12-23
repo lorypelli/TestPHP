@@ -1,4 +1,5 @@
 <?php
+
 $username = $_POST['username'] ?? '';
 if (strlen($username) > Constants::MAX_NAME_LENGTH) {
     $_SESSION['error'] = 'username_too_long';

@@ -1,10 +1,7 @@
 <?php
-function send_email(
-    string $email,
-    string $code,
-    string $action,
-    bool $preserve_method = false,
-): void {
+
+function send_email(string $email, string $code, string $action, bool $preserve_method = false): void
+{
     global $resend, $users;
     if (!is_api_key_valid(true)) {
         return;

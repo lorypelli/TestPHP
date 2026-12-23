@@ -1,4 +1,5 @@
 <?php
+
 $email = $_SESSION['email'] ?? '';
 $type = $_SESSION['type'] ?? 'register';
 $is_email = filter_var($email, FILTER_VALIDATE_EMAIL);
@@ -23,7 +24,7 @@ match ($type) {
     'register' => (function () use ($users, $email): void {
         $now = new DateTimeImmutable();
         $created_at = $users->get_created_at($email);
-        if ($now->getTimestamp() - $created_at->getTimestamp() < 15 * 60) {
+        if (($now->getTimestamp() - $created_at->getTimestamp()) < (15 * 60)) {
             $users->verify($email);
         } else {
             $_SESSION['error'] = 'expired';

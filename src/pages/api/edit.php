@@ -1,4 +1,5 @@
 <?php
+
 $id = $_POST['id'] ?? '';
 $name = $_POST['name'] ?? '';
 if (strlen($name) > Constants::MAX_NAME_LENGTH) {

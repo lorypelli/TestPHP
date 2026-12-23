@@ -1,4 +1,5 @@
 <?php
+
 function is_api_key_valid(bool $do_test = false): bool
 {
     global $resend;

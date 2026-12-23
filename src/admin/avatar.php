@@ -1,4 +1,5 @@
 <?php
+
 $root = $_SERVER['DOCUMENT_ROOT'];
 require_once sprintf('%s/vendor/autoload.php', $root);
 require_once sprintf('%s/src/utils/show_fallback_avatar.php', $root);

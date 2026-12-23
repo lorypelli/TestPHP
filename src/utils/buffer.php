@@ -1,4 +1,5 @@
 <?php
+
 function buffer(string $buffer): string
 {
     $html = new voku\helper\HtmlMin();

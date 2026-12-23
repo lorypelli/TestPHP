@@ -1,4 +1,5 @@
 <?php
+
 require_once sprintf('%s/src/utils/turnstile.php', $root);
 turnstile('login');
 $email = $_POST['email'] ?? '';

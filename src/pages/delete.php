@@ -1,4 +1,5 @@
 <?php
+
 $skip = isset($_GET['skip-confirmation']);
 if (!$skip) {
     require_once sprintf('%s/src/enums/Type.php', $root);

@@ -1,4 +1,5 @@
 <?php
+
 $root = $_SERVER['DOCUMENT_ROOT'];
 require_once sprintf('%s/vendor/autoload.php', $root);
 require_once sprintf('%s/src/classes/AdminView.php', $root);
@@ -67,4 +68,4 @@ ob_start(buffer(...));
 </body>
 
 </html>
-<?php ob_end_flush(); ?>
+<?php ob_end_flush();

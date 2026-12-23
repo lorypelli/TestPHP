@@ -1,4 +1,5 @@
 <?php
+
 $messages = require_once sprintf('%s/src/enums/AppError.php', $root);
 $error = $_SESSION['error'] ?? '';
 ?>

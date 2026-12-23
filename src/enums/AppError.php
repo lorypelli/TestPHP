@@ -1,4 +1,5 @@
 <?php
+
 enum AppError: string
 {
     case ALREADY_EXISTS = 'This email already exists in the database';
@@ -20,9 +21,6 @@ enum AppError: string
 }
 
 return array_combine(
-    array_map(
-        fn(AppError $c): string => strtolower($c->name),
-        AppError::cases(),
-    ),
+    array_map(fn(AppError $c): string => strtolower($c->name), AppError::cases()),
     array_map(fn(AppError $c): string => $c->value, AppError::cases()),
 );

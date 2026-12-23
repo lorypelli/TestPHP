@@ -1,6 +1,6 @@
+import { mkdir } from 'node:fs/promises';
 import { context } from 'esbuild';
 import copy from 'esbuild-plugin-copy-watch';
-import { mkdir } from 'node:fs/promises';
 import { glob } from 'tinyglobby';
 
 const files = await glob('assets/*.{js,css}', {

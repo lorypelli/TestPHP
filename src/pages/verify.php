@@ -1,10 +1,11 @@
 <?php
+
 require_once sprintf('%s/src/utils/send_email.php', $root);
 $messages = require_once sprintf('%s/src/enums/AppError.php', $root);
 $is_post = isset($_POST['id']);
 $error = $_SESSION['error'] ?? '';
 $type = $_SESSION['type'] ?? 'register';
-$email = $_POST['email'] ?? ($_SESSION['email'] ?? '');
+$email = $_POST['email'] ?? $_SESSION['email'] ?? '';
 $is_email = filter_var($email, FILTER_VALIDATE_EMAIL);
 if (!$is_email || !$users->check_email($email)) {
     redirect('/');
@@ -45,14 +46,11 @@ if (!$is_post) {
                 text-decoration: line-through;
             }
         </style>
-        <span class="font-bold">The verification code is: <?= htmlspecialchars(
-            $code,
-        ) ?></span>
+        <span class="font-bold">The verification code is: <?= htmlspecialchars($code) ?></span>
     <?php endif; ?>
     <div class="flex gap-x-1">
         <?php foreach (range(0, 5) as $i): ?>
-            <input name="digit[]" autocomplete="off" type="number" min="0" max="9" <?= $i ==
-            0
+            <input name="digit[]" autocomplete="off" type="number" min="0" max="9" <?= $i == 0
                 ? 'autofocus'
                 : '' ?> required
                 <?= $is_post ? sprintf('value="%s"', $code[$i]) : '' ?>

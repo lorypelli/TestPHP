@@ -1,4 +1,5 @@
 <?php
+
 require_once sprintf('%s/src/enums/Type.php', $root);
 $is_login = $type == Type::Login;
 ?>

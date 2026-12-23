@@ -1,4 +1,5 @@
 <?php
+
 $email = $_SESSION['email'] ?? '';
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $_SESSION['error'] = 'invalid_email';

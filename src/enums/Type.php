@@ -1,4 +1,5 @@
 <?php
+
 enum Type
 {
     case Login;

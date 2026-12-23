@@ -1,4 +1,5 @@
 <?php
+
 session_start();
 $root = $_SERVER['DOCUMENT_ROOT'];
 require_once sprintf('%s/vendor/autoload.php', $root);
@@ -33,10 +34,7 @@ $token = $cookies->get('user_token', '');
 $email = $sessions->get_user_email($token);
 $password = $sessions->get_user_password($token);
 $is_logged = $email && $password && $users->check_hash($email, $password);
-if (
-    !$is_logged &&
-    in_array($file, ['settings', 'logout', 'default', 'delete'])
-) {
+if (!$is_logged && in_array($file, ['settings', 'logout', 'default', 'delete'])) {
     redirect('/');
     exit(1);
 }
@@ -76,9 +74,7 @@ ob_start(buffer(...));
                 </a>
             <?php else: ?>
                 <img src="/avatar" loading="lazy" decoding="async" class="size-10 rounded-full" />
-                <span><?= htmlspecialchars(
-                    $users->get_username($email),
-                ) ?></span>
+                <span><?= htmlspecialchars($users->get_username($email)) ?></span>
                 <a href="/settings">
                     <button class="cursor-pointer rounded-md border-2 p-1">Settings!</button>
                 </a>
@@ -93,4 +89,4 @@ ob_start(buffer(...));
 
 </html>
 <?php unset($_SESSION['error']); ?>
-<?php ob_end_flush(); ?>
+<?php ob_end_flush();

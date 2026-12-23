@@ -1,4 +1,5 @@
 <?php
+
 abstract class Constants
 {
     public const int MAX_EMAIL_LENGTH = 255;
