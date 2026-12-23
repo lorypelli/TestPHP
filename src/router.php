@@ -34,7 +34,19 @@ $token = $cookies->get('user_token', '');
 $email = $sessions->get_user_email($token);
 $password = $sessions->get_user_password($token);
 $is_logged = $email && $password && $users->check_hash($email, $password);
-if (!$is_logged && in_array($file, ['settings', 'logout', 'default', 'delete'])) {
+$protected = [
+    'settings',
+    'logout',
+    'default',
+    'delete',
+    'api/add',
+    'api/edit',
+    'api/remove',
+    'api/settings',
+    'api/default',
+    'api/delete',
+];
+if (!$is_logged && in_array($file, $protected)) {
     redirect('/');
     exit(1);
 }
