@@ -26,6 +26,10 @@ if (!$is_confirm) {
     redirect('/verify', 307);
     exit(0);
 }
+if (($_SESSION['verified'] ?? []) != ['delete_confirm', $email]) {
+    redirect('/delete?skip-confirmation');
+    exit(1);
+}
 try {
     $users->delete($email);
     redirect('/api/logout', 307);

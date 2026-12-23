@@ -21,6 +21,7 @@ if (!hash_equals($server_code_hash, $user_code_hash)) {
     redirect('/verify', 307);
     exit(1);
 }
+$_SESSION['verified'] = [$type, $_SESSION['email']];
 match ($type) {
     'register' => (function () use ($users, $email): void {
         $now = new DateTimeImmutable();

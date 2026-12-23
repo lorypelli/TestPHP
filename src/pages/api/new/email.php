@@ -22,6 +22,11 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     redirect('/new/email', 307);
     exit(1);
 }
+$verified = !$is_confirm ? ['change', $session_email] : ['change_confirm', $email];
+if (($_SESSION['verified'] ?? []) != $verified) {
+    redirect('/change');
+    exit(1);
+}
 if (!$is_confirm) {
     $code = generate_code();
     $_SESSION['old_email'] = $session_email;

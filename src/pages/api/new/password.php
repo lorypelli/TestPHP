@@ -6,6 +6,10 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     redirect('/new/password', 307);
     exit(1);
 }
+if (($_SESSION['verified'] ?? []) != ['reset', $email]) {
+    redirect('/reset');
+    exit(1);
+}
 $password = $_POST['password'] ?? '';
 $repeat_password = $_POST['repeat_password'] ?? '';
 if ($password != $repeat_password) {
