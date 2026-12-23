@@ -15,7 +15,5 @@ sub vcl_recv {
     if (req.method == "PURGE") {
         return (purge);
     }
-    if (req.http.X-Auth == "1") {
-        unset req.http.X-Auth;
-    }
+    unset req.http.X-Auth;
 }
