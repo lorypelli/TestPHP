@@ -1,5 +1,6 @@
 <?php
 
+require_once sprintf('%s/src/utils/hash_token.php', $root);
 $email = $_SESSION['email'] ?? '';
 $type = $_SESSION['type'] ?? 'register';
 $is_email = filter_var($email, FILTER_VALIDATE_EMAIL);
@@ -13,9 +14,9 @@ if (!$is_email) {
     exit(1);
 }
 $code = $_POST['digit'] ?? [];
-$user_code = implode('', $code);
-$server_code = $_SESSION['code'] ?? '';
-if (!hash_equals($server_code, $user_code)) {
+$user_code_hash = hash_token(implode('', $code));
+$server_code_hash = $_SESSION['token'] ?? '';
+if (!hash_equals($server_code_hash, $user_code_hash)) {
     $_SESSION['error'] = 'wrong_code';
     redirect('/verify', 307);
     exit(1);

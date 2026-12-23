@@ -1,6 +1,5 @@
 <?php
 
-require_once sprintf('%s/src/utils/send_email.php', $root);
 $messages = require_once sprintf('%s/src/enums/AppError.php', $root);
 $is_post = isset($_POST['id']);
 $error = $_SESSION['error'] ?? '';
@@ -16,9 +15,6 @@ if (!$is_email || !$users->check_email($email)) {
 }
 if (!$is_post) {
     $code = $_SESSION['code'] ?? '';
-    if ($type == 'register') {
-        send_email($email, $code, 'register');
-    }
 } else {
     $id = $_POST['id'];
     if (!hash_equals($users->get_id($email), $id)) {
@@ -27,7 +23,7 @@ if (!$is_post) {
     }
     $code = $_POST['code'] ?? '';
     $_SESSION['email'] = $email;
-    $_SESSION['code'] = $code;
+    $_SESSION['token'] = $users->get_verification_token($email);
 }
 ?>
 <?php if ($is_post): ?>

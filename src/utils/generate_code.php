@@ -2,6 +2,6 @@
 
 function generate_code(): string
 {
-    $code = mt_rand(100000, 999999);
+    $code = random_int(100000, 999999);
     return strval($code);
 }

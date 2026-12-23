@@ -1,6 +1,7 @@
 <?php
 
 require_once sprintf('%s//src/utils/generate_code.php', $root);
+require_once sprintf('%s/src/utils/hash_token.php', $root);
 require_once sprintf('%s/src/utils/send_email.php', $root);
 $is_confirm = isset($_GET['confirm']);
 $session_email = !$is_confirm ? $_SESSION['email'] : $_SESSION['old_email'];
@@ -25,7 +26,10 @@ if (!$is_confirm) {
     $code = generate_code();
     $_SESSION['old_email'] = $session_email;
     $_SESSION['email'] = $email;
-    $_SESSION['code'] = $code;
+    $_SESSION['token'] = hash_token($code);
+    if (!$is_valid_email) {
+        $_SESSION['code'] = $code;
+    }
     $_SESSION['type'] = 'change_confirm';
     send_email($email, $code, 'new/email', true);
     redirect('/verify', 307);
