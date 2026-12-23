@@ -4,7 +4,7 @@ $messages = require_once sprintf('%s/src/enums/AppError.php', $root);
 $is_post = isset($_POST['id']);
 $error = $_SESSION['error'] ?? '';
 $type = $_SESSION['type'] ?? 'register';
-$email = $_POST['email'] ?? $_SESSION['email'] ?? '';
+$email = $type == 'change_confirm' ? $_SESSION['old_email'] ?? '' : $_POST['email'] ?? $_SESSION['email'] ?? '';
 $is_email = filter_var($email, FILTER_VALIDATE_EMAIL);
 if (!$is_email || !$users->check_email($email)) {
     redirect('/');
@@ -34,7 +34,7 @@ if (!$is_post) {
         <?php include_once sprintf('%s/src/components/Error.php', $root); ?>
     <?php endif; ?>
     <span data-sent class="text-xl font-bold">A verification code has been sent to <?= htmlspecialchars(
-        $email,
+        $_SESSION['email'] ?? '',
     ) ?>!</span>
     <?php if (!$is_valid_email): ?>
         <style>
