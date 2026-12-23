@@ -17,7 +17,7 @@ if ($avatar && !$avatar['error']) {
         redirect('/settings');
         exit(1);
     }
-    $path = sprintf('/app/avatars/%s', $email);
+    $path = sprintf('/app/avatars/%s', $users->get_id($email));
     $users->set_avatar($email, $path);
     move_uploaded_file($avatar_name, $path);
 }
