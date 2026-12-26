@@ -49,8 +49,8 @@ htpasswd -bBC 16 "$FILE_PATH" "$username" "$password" &> /dev/null
 
 EXIT="$?"
 
-kill "$PID"
-wait "$PID"
+kill "$PID" 2> /dev/null
+wait "$PID" 2> /dev/null
 printf "\n"
 
 if [[ "$EXIT" -ne 0 ]]; then

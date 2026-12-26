@@ -34,7 +34,7 @@ SECRET="$(openssl rand -hex 32)"
 
 EXIT="$?"
 
-kill "$PID"
+kill "$PID" 2> /dev/null
 wait "$PID" 2> /dev/null
 printf "\n"
 
