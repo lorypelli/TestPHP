@@ -32,13 +32,11 @@ PID="$!"
 
 SECRET="$(openssl rand -hex 32)"
 
-EXIT="$?"
-
 kill "$PID" 2> /dev/null
 wait "$PID" 2> /dev/null
 printf "\n"
 
-if [[ "$EXIT" -ne 0 ]]; then
+if [[ -z "$SECRET" ]]; then
     echo -e "\x1b[1;31m[ERROR]\x1b[0m Failed generating OTPSECRET!"
     exit 1
 fi
