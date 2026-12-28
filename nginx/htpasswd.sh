@@ -40,12 +40,11 @@ if [[ "$password" != "$verification_password" ]]; then
     exit 1
 fi
 
-touch "$FILE_PATH"
 start_spinner &
 
 PID="$!"
 
-htpasswd -bBC 16 "$FILE_PATH" "$username" "$password" &> /dev/null
+htpasswd -bcBC 16 "$FILE_PATH" "$username" "$password" &> /dev/null
 
 EXIT="$?"
 
@@ -56,6 +55,6 @@ printf "\n"
 if [[ "$EXIT" -ne 0 ]]; then
     echo -e "\x1b[1;31m[ERROR]\x1b[0m Failed adding password for user $username!"
     exit 1
-else
-    echo -e "\x1b[1;32m[SUCCESS]\x1b[0m Added password for user $username!"
 fi
+
+echo -e "\x1b[1;32m[SUCCESS]\x1b[0m Added password for user $username!"
