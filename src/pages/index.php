@@ -36,17 +36,17 @@ $user_id = $users->get_id($email);
                     $t->get_description(),
                 ) ?>" class="w-[20vw] cursor-not-allowed text-center focus:outline-none" />
                 <button type="button" class="cursor-pointer rounded-md border-2 p-1"
-                    onclick="openDialog('<?= $id ?>')">Edit!</button>
+                    data-open-dialog="<?= $id ?>">Edit!</button>
                 <button type="submit" class="cursor-pointer rounded-md border-2 p-1">Remove!</button>
             </form>
         <?php endforeach; ?>
-        <button class="cursor-pointer rounded-md border-2 p-1" onclick="openDialog()">Add!</button>
+        <button class="cursor-pointer rounded-md border-2 p-1" data-open-dialog="">Add!</button>
     </div>
-    <dialog>
+    <dialog <?= when($is_valid_todo, sprintf('data-todo-id="%s"', htmlspecialchars($todo_id ?? ''))) ?>>
         <div data-dialog
             class="fixed inset-0 flex h-screen flex-col items-center justify-center not-data-open:animate-both-reverse data-open:animate-both">
             <div data-draggable="true" class="flex cursor-move touch-none flex-col items-center rounded-md p-5 shadow-2xl">
-                <button class="cursor-pointer rounded-md border-2 p-1" onclick="closeDialog()">
+                <button class="cursor-pointer rounded-md border-2 p-1" data-close-dialog>
                     <?php include_once sprintf('%s/svg/close.php', $root); ?>
                 </button>
                 <form method="POST" class="flex flex-col items-center justify-center gap-y-1">
@@ -67,7 +67,4 @@ $user_id = $users->get_id($email);
     </dialog>
     <script src="/dialog.min.js" defer></script>
     <script src="/drag.min.js" defer></script>
-    <?php if ($is_valid_todo): ?>
-        <script>document.addEventListener('DOMContentLoaded', () => openDialog('<?= $todo_id ?>'));</script>
-    <?php endif; ?>
 <?php endif;

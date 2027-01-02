@@ -1,4 +1,11 @@
-/// <reference path="svg.ts" />
+const [show, hide, capslock, disabledcapslock] = [
+    'show',
+    'hide',
+    'capslock',
+    'disabledcapslock',
+].map((name) =>
+    document.querySelector(`template[data-icon='${name}']`).innerHTML.trim(),
+);
 const passwords = document.querySelectorAll('div[data-pwd]');
 const svgs = document.querySelectorAll('div[data-svg]');
 passwords.forEach((pwd, i) => {

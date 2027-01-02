@@ -1,7 +1,5 @@
-<?php require_once sprintf('%s/src/utils/inline.php', $root); ?>
-<script>
-    const show = '<?= inline('svg/show.php') ?>';
-    const hide = '<?= inline('svg/hide.php') ?>';
-    const capslock = '<?= inline('svg/capslock.php') ?>';
-    const disabledcapslock = '<?= inline('svg/disabledcapslock.php') ?>';
-</script>
+<?php foreach (['show', 'hide', 'capslock', 'disabledcapslock'] as $icon): ?>
+    <template data-icon="<?= $icon ?>">
+        <?php include sprintf('%s/svg/%s.php', $root, $icon); ?>
+    </template>
+<?php endforeach;

@@ -35,13 +35,29 @@
         not query t={time.now.unix}
     }
 
+    @not_pgadmin {
+        not path /admin/postgres/*
+    }
+
+    header @not_pgadmin {
+        defer
+        Content-Security-Policy "default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self'; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+        Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        Cross-Origin-Opener-Policy same-origin
+        Cross-Origin-Resource-Policy same-origin
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    }
+
     php_server {
         root /app
     }
 
     rewrite /admin /admin/index
 
-    rewrite /admin/postgres /admin/postgres/browser/
+    redir /admin/postgres /admin/postgres/browser/
 
     handle @not_admin {
         reverse_proxy nginx

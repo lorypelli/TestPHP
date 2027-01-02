@@ -1,3 +1,6 @@
+if (document.querySelector('form[data-posted]')) {
+    history.pushState(null, '', '/verify');
+}
 const inputs = document.querySelectorAll('input');
 inputs.forEach((input, i) => {
     input.addEventListener('input', () => {

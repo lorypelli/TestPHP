@@ -72,3 +72,15 @@ function closeDialog() {
         { signal: abortController.signal },
     );
 }
+
+document.querySelectorAll('button[data-open-dialog]').forEach((button) => {
+    button.addEventListener('click', () =>
+        openDialog(button.dataset.openDialog),
+    );
+});
+document
+    .querySelector('button[data-close-dialog]')
+    .addEventListener('click', closeDialog);
+if (dialog.dataset.todoId) {
+    openDialog(dialog.dataset.todoId);
+}

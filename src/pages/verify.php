@@ -1,5 +1,6 @@
 <?php
 
+require_once sprintf('%s/src/utils/when.php', $root);
 $messages = require_once sprintf('%s/src/enums/AppError.php', $root);
 $is_post = isset($_POST['id']);
 $error = $_SESSION['error'] ?? '';
@@ -26,22 +27,18 @@ if (!$is_post) {
     $_SESSION['token'] = $users->get_verification_token($email);
 }
 ?>
-<?php if ($is_post): ?>
-    <script>history.pushState(null, '', '/verify');</script>
-<?php endif; ?>
-<form method="POST" class="flex h-screen flex-col items-center justify-center gap-y-1" action="/api/verify">
+<form <?= when(
+    $is_post,
+    'data-posted',
+) ?> method="POST" class="flex h-screen flex-col items-center justify-center gap-y-1" action="/api/verify">
     <?php if (isset($messages[$error])): ?>
         <?php include_once sprintf('%s/src/components/Error.php', $root); ?>
     <?php endif; ?>
-    <span data-sent class="text-xl font-bold">A verification code has been sent to <?= htmlspecialchars(
-        $_SESSION['email'] ?? '',
-    ) ?>!</span>
+    <span class="text-xl font-bold <?= when(
+        !$is_valid_email,
+        'line-through',
+    ) ?>">A verification code has been sent to <?= htmlspecialchars($_SESSION['email'] ?? '') ?>!</span>
     <?php if (!$is_valid_email): ?>
-        <style>
-            [data-sent] {
-                text-decoration: line-through;
-            }
-        </style>
         <span class="font-bold">The verification code is: <?= htmlspecialchars($code) ?></span>
     <?php endif; ?>
     <div class="flex gap-x-1">
